@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f4ee">
+<title>나의 성격 동물 유형 테스트</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Poppins:wght@500;600;700;800&display=swap');
+  :root {
+    --ink:#282b32; --muted:#777b84; --paper:#fbfaf7; --line:#ece8df;
+    --accent:#6d70d9; --accent2:#f0a96b; --white:#fff;
+    --shadow:0 18px 55px rgba(44,43,58,.09);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 10%,#f4e9dc 0,transparent 28%),radial-gradient(circle at 90% 85%,#e9e9fa 0,transparent 30%),var(--paper);color:var(--ink);font-family:'Gowun Dodum',sans-serif}
+  button{font:inherit;cursor:pointer}
+  .shell{width:min(100% - 32px,760px);margin:0 auto;padding:34px 0 48px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .brand{font:800 15px Poppins,sans-serif;letter-spacing:.04em}
+  .brand span{color:var(--accent)}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 12px;background:#ffffffa8}
+  .panel{background:#ffffffeb;border:1px solid #fff;border-radius:28px;box-shadow:var(--shadow);padding:clamp(24px,6vw,48px);overflow:hidden}
+  .screen{display:none}.screen.active{display:block;animation:rise .35s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .eyebrow{font:700 11px Poppins,sans-serif;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.2;letter-spacing:-.06em;margin:14px 0}
+  h2{font-size:clamp(23px,4vw,30px);line-height:1.35;letter-spacing:-.04em;margin:12px 0 24px}
+  p{line-height:1.75;color:var(--muted)}
+  .hero-art{height:190px;display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 20px}
+  .animal-chip{width:94px;height:94px;border-radius:28px;background:#f5f1ea;display:grid;place-items:center;font-size:48px;transform:rotate(var(--r,0deg));box-shadow:inset 0 0 0 1px #fff}
+  .animal-chip:nth-child(1){--r:-9deg;align-self:flex-start}.animal-chip:nth-child(2){--r:5deg}.animal-chip:nth-child(3){--r:9deg;align-self:flex-end}
+  .primary{border:0;border-radius:16px;background:var(--ink);color:white;padding:16px 24px;font-weight:bold;width:100%;transition:.2s;box-shadow:0 8px 18px #282b3220}
+  .primary:hover{transform:translateY(-2px);background:#44475a}
+  .subnote{text-align:center;font-size:12px;margin:13px 0 0}
+  .progress-wrap{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .progress-track{height:8px;background:#f0eee9;border-radius:99px;flex:1;overflow:hidden}
+  .progress-fill{height:100%;width:10%;background:linear-gradient(90deg,var(--accent),#a6a1ed);border-radius:99px;transition:width .3s}
+  .progress-label{font:700 12px Poppins,sans-serif;color:var(--muted);white-space:nowrap}
+  .question-kicker{font:700 11px Poppins,sans-serif;color:var(--accent);letter-spacing:.12em}
+  .options{display:grid;gap:10px}
+  .option{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;color:var(--ink);transition:.18s}
+  .option:hover{border-color:#b9b8ed;background:#f8f7ff;transform:translateY(-1px)}
+  .option:focus-visible,.primary:focus-visible,.animal-button:focus-visible{outline:3px solid #a6a1ed;outline-offset:3px}
+  .option .num{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#f4f2ed;color:#777;font:700 12px Poppins,sans-serif;flex:none}
+  .option.selected{border-color:var(--accent);background:#f5f4ff}
+  .option.selected .num{background:var(--accent);color:#fff}
+  .result-top{text-align:center}
+  .result-label{display:inline-block;padding:7px 13px;background:#f1f0ff;color:var(--accent);border-radius:99px;font-size:12px;font-weight:bold}
+  .animal-stage{margin:20px auto 14px;max-width:310px;min-height:225px;border-radius:30px;background:linear-gradient(145deg,#f8f2e9,#eeedfb);display:grid;place-items:center;position:relative;overflow:hidden}
+  .animal-stage:before,.animal-stage:after{content:"";position:absolute;border-radius:50%;background:#ffffff80}
+  .animal-stage:before{width:180px;height:180px;left:-80px;top:-80px}.animal-stage:after{width:130px;height:130px;right:-45px;bottom:-55px}
+  .animal-button{border:0;background:transparent;position:relative;z-index:1;font-size:112px;line-height:1;padding:20px;transition:transform .2s;filter:drop-shadow(0 12px 8px #4b466022)}
+  .animal-button:hover{transform:scale(1.06) rotate(-3deg)}
+  .animal-button.pat{animation:pat .45s ease}
+  @keyframes pat{0%,100%{transform:scale(1)}35%{transform:scale(1.2) rotate(8deg)}70%{transform:scale(.95) rotate(-5deg)}}
+  .speech{position:absolute;z-index:2;top:18px;right:20px;background:#fff;padding:8px 13px;border-radius:14px;font-size:13px;box-shadow:0 5px 15px #3331;animation:pop .25s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+  .tap-hint{font-size:12px;text-align:center;margin:8px 0 20px}
+  .result-desc{text-align:center;margin:0 auto 20px;max-width:510px}
+  .traits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 24px}
+  .trait{font-size:12px;padding:8px 12px;background:#f6f4ef;border-radius:99px;color:#656873}
+  .result-actions{display:grid;gap:10px}
+  .secondary{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px;font-weight:bold}
+  .secondary:hover{background:#f8f7ff;border-color:#c9c7f1}
+  .foot{text-align:center;font-size:11px;color:#a0a0a5;margin-top:20px}
+  @media(max-width:520px){.shell{width:min(100% - 20px,760px);padding:20px 0 28px}.panel{border-radius:23px;padding:24px 18px}.hero-art{height:155px}.animal-chip{width:78px;height:78px;font-size:40px}.option{padding:13px 12px}.animal-stage{min-height:205px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header><div class="brand">MOOD<span>·</span>ANIMAL</div><div class="tag">JUST FOR FUN · 성격 테스트</div></header>
+  <main class="panel">
+    <section id="intro" class="screen active">
+      <div class="eyebrow">Find your animal vibe</div>
+      <h1>나의 성격과 비슷한<br><span style="color:var(--accent)">동물 유형</span>은?</h1>
+      <p>평소 나의 행동과 선택을 떠올리며 답해보세요.<br>10개의 질문으로 나와 닮은 동물을 찾아드립니다.</p>
+      <div class="hero-art" aria-hidden="true">
+        <div class="animal-chip">🐰</div><div class="animal-chip">🐻</div><div class="animal-chip">🐱</div>
+      </div>
+      <button class="primary" id="startBtn">테스트 시작하기 →</button>
+      <p class="subnote">약 2분 소요 · 정답은 없어요 · 결과는 재미로!</p>
+    </section>
+
+    <section id="quiz" class="screen">
+      <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progress"></div></div><div class="progress-label" id="progressLabel">01 / 10</div></div>
+      <div class="question-kicker" id="questionKicker">QUESTION 01</div>
+      <h2 id="questionText"></h2>
+      <div class="options" id="options"></div>
+      <p class="subnote">가장 나다운 선택지를 골라주세요.</p>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="result-top">
+        <span class="result-label">YOUR ANIMAL TYPE</span>
+        <h1 id="resultTitle"></h1>
+        <div class="animal-stage">
+          <div class="speech" id="speech">반가워!</div>
+          <button class="animal-button" id="animalButton" aria-label="동물을 터치해 감정 표현 보기">🐰</button>
+        </div>
+        <div class="tap-hint">동물을 톡! 눌러보세요 · 표정과 효과음이 바뀌어요</div>
+        <p class="result-desc" id="resultDesc"></p>
+        <div class="traits" id="traits"></div>
+      </div>
+      <div class="result-actions">
+        <button class="primary" id="restartBtn">다시 시작하기 ↻</button>
+        <button class="secondary" id="soundBtn">효과음 켜짐 ♪</button>
+      </div>
+    </section>
+  </main>
+  <div class="foot">MOOD·ANIMAL — 나를 알아가는 가벼운 놀이</div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const animals = {
+    rabbit:{name:"포근한 토끼",emoji:"🐰",desc:"주변의 분위기를 섬세하게 살피고 작은 행복을 잘 발견하는 타입이에요. 낯선 상황에서는 신중하지만, 익숙해지면 다정하고 재치 있는 매력이 톡톡 튀어나와요.",traits:["섬세한 관찰력","따뜻한 배려","작은 행복 수집가"],say:["오늘도 잘 해냈어!","살짝 긴장했지만 좋아!","간식 먹고 다시 힘내자!"]},
+    dog:{name:"충직한 강아지",emoji:"🐶",desc:"사람과 함께할 때 에너지가 살아나는 타입이에요. 마음을 표현하는 데 솔직하고, 소중한 사람을 위해 먼저 움직이는 든든함이 있어요.",traits:["밝은 에너지","솔직한 표현","든든한 의리"],say:["같이 놀자!","네 편은 바로 나야!","칭찬 한 번만 더!"]},
+    cat:{name:"마이웨이 고양이",emoji:"🐱",desc:"자신만의 리듬과 취향이 확실한 타입이에요. 혼자만의 시간도 즐길 줄 알고, 관심 있는 일에는 놀라운 집중력을 보여줘요.",traits:["독립적인 취향","차분한 집중력","은근한 다정함"],say:["흠, 나쁘지 않은데?","내 페이스대로 갈게.","쓰다듬는 건 한 번만 더!"]},
+    turtle:{name:"꾸준한 거북이",emoji:"🐢",desc:"서두르기보다 차근차근 나아가는 타입이에요. 한 번 마음먹은 일은 쉽게 포기하지 않고, 안정적인 페이스로 결국 해내는 힘이 있어요.",traits:["꾸준한 실행력","신중한 판단","흔들리지 않는 페이스"],say:["천천히, 그래도 확실하게!","급할수록 한 번 더 생각!","오늘도 한 걸음 완료!"]},
+    bear:{name:"든든한 곰",emoji:"🐻",desc:"넉넉한 마음으로 주변을 편안하게 만드는 타입이에요. 복잡한 상황에서도 묵직하게 중심을 잡고, 말보다 행동으로 믿음을 줘요.",traits:["넓은 포용력","안정감","행동으로 보여주는 마음"],say:["걱정 마, 내가 있잖아.","든든하게 쉬어가자.","배부르고 평화롭다!"]},
+    tiger:{name:"당당한 호랑이",emoji:"🐯",desc:"목표가 생기면 망설임 없이 도전하는 타입이에요. 결정이 빠르고 추진력이 좋아요. 자신감 있는 태도로 주변에 좋은 자극을 줘요.",traits:["강한 추진력","도전 정신","명확한 결단력"],say:["좋아, 바로 해보자!","기회는 잡는 거야!","오늘의 주인공은 나!"]},
+    pigeon:{name:"유연한 비둘기",emoji:"🕊️",desc:"다양한 사람과 자연스럽게 어울리고 갈등을 부드럽게 풀어가는 타입이에요. 넓은 시야로 상황을 바라보며 새로운 연결을 만들어내요.",traits:["유연한 소통","균형 잡힌 시야","평화로운 분위기 메이커"],say:["우리 같이 방법을 찾아보자.","다름도 꽤 멋진걸!","마음 편히 날아가자!"]}
+  };
+
+  // 각 문항의 다섯 선택지는 성격 경향 점수에 연결됩니다.
+  const questions = [
+    {q:"새 학기 첫 팀 프로젝트가 시작됐다. 나는?",a:[["먼저 말을 걸어 어색함을 푼다","dog"],["팀원들의 성향과 분위기를 살핀다","rabbit"],["목표와 역할부터 빠르게 정한다","tiger"],["각자 편한 방식으로 하자고 제안한다","pigeon"],["계획을 세우고 차근차근 시작한다","turtle"]]},
+    {q:"친구들과 약속이 갑자기 취소됐다. 나의 반응은?",a:[["아쉽지만 혼자만의 시간을 즐긴다","cat"],["다른 친구에게 연락해 새로운 약속을 잡는다","dog"],["집에서 푹 쉬며 재충전한다","bear"],["근처의 새로운 장소를 탐험한다","tiger"],["조용히 취미나 하던 일을 이어간다","rabbit"]]},
+    {q:"과제가 예상보다 어렵고 시간이 부족하다면?",a:[["우선순위를 정해 끝까지 밀고 간다","tiger"],["작은 단위로 나눠 하나씩 해결한다","turtle"],["주변에 도움을 요청하고 함께 풀어간다","pigeon"],["일단 마음을 가라앉히고 상황을 살핀다","bear"],["자료를 꼼꼼히 살펴 실마리를 찾는다","cat"]]},
+    {q:"친구가 고민을 털어놓을 때 나는?",a:[["충분히 들어주고 마음을 공감한다","rabbit"],["해결 방법을 함께 찾아본다","pigeon"],["필요하면 직접 나서서 도와준다","dog"],["차분하게 현실적인 조언을 건넨다","bear"],["상대가 원할 때까지 곁을 지켜준다","turtle"]]},
+    {q:"여행지에서 예상치 못한 일정 변경이 생겼다!",a:[["새로운 기회라 생각하고 즉흥적으로 즐긴다","tiger"],["모두의 의견을 모아 대안을 찾는다","pigeon"],["잠깐 쉬면서 차분히 다시 계획한다","bear"],["원래 일정에서 꼭 하고 싶던 것만 지킨다","cat"],["천천히 주변을 둘러보며 다른 재미를 찾는다","rabbit"]]},
+    {q:"내가 가장 뿌듯함을 느끼는 순간은?",a:[["목표한 일을 해냈을 때","tiger"],["누군가에게 도움이 되었을 때","dog"],["오래 노력한 일이 결실을 맺을 때","turtle"],["나만의 결과물을 완성했을 때","cat"],["모두가 편안하고 즐거울 때","pigeon"]]},
+    {q:"주말 아침, 가장 끌리는 하루의 시작은?",a:[["좋아하는 음악과 느긋한 아침","cat"],["친구와 만나 신나게 움직이기","dog"],["산책하며 조용히 주변 구경하기","rabbit"],["운동이나 새로운 도전에 나서기","tiger"],["따뜻한 식사 후 여유롭게 쉬기","bear"]]},
+    {q:"팀에서 의견이 서로 다를 때 나는?",a:[["각자의 장점을 살릴 절충안을 찾는다","pigeon"],["내 생각을 분명하게 말하고 결정한다","tiger"],["모두의 이야기를 먼저 충분히 듣는다","rabbit"],["차분하게 기준을 세워 정리한다","turtle"],["불필요한 감정싸움이 되지 않게 분위기를 풀어준다","dog"]]},
+    {q:"새로운 취미를 시작한다면 나의 스타일은?",a:[["일단 도전하고 하면서 배운다","tiger"],["기초부터 꾸준히 익힌다","turtle"],["내 취향에 맞는지 충분히 탐색한다","cat"],["친구와 함께 배우며 즐긴다","dog"],["여러 가지를 가볍게 경험해본다","pigeon"]]},
+    {q:"사람들이 나를 어떤 사람으로 기억하면 좋을까?",a:[["함께 있으면 편안한 사람","bear"],["자기만의 색깔이 뚜렷한 사람","cat"],["믿고 함께할 수 있는 사람","dog"],["따뜻하고 세심한 사람","rabbit"],["꾸준히 성장하는 사람","turtle"]]}
+  ];
+
+  const screens = ["intro","quiz","result"];
+  let current = 0, answers = [], soundOn = true, audioCtx = null, touchCount = 0;
+  const $ = id => document.getElementById(id);
+  function show(id){screens.forEach(s=>$(s).classList.toggle("active",s===id));}
+  function start(){current=0;answers=[];touchCount=0;renderQuestion();show("quiz");}
+  function renderQuestion(){
+    const item=questions[current];
+    $("questionKicker").textContent=`QUESTION ${String(current+1).padStart(2,"0")}`;
+    $("questionText").textContent=item.q;
+    $("progress").style.width=`${(current+1)/questions.length*100}%`;
+    $("progressLabel").textContent=`${String(current+1).padStart(2,"0")} / ${questions.length}`;
+    $("options").innerHTML="";
+    item.a.forEach(([label,type],i)=>{
+      const btn=document.createElement("button");
+      btn.className="option";btn.type="button";
+      btn.innerHTML=`<span class="num">${String.fromCharCode(65+i)}</span><span></span>`;
+      btn.querySelector("span:last-child").textContent=label;
+      btn.addEventListener("click",()=>choose(type));
+      $("options").appendChild(btn);
+    });
+  }
+  function choose(type){
+    answers.push(type);
+    if(current<questions.length-1){current++;renderQuestion();}
+    else showResult();
+  }
+  function showResult(){
+    const counts=Object.fromEntries(Object.keys(animals).map(k=>[k,0]));
+    answers.forEach(k=>counts[k]++);
+    const max=Math.max(...Object.values(counts));
+    // 동점 처리: 최고점 후보 중 가장 최근 답변에서 선택한 유형을 우선합니다.
+    const tied=Object.keys(counts).filter(k=>counts[k]===max);
+    let winner=answers.slice().reverse().find(k=>tied.includes(k)) || tied[0];
+    const animal=animals[winner];
+    $("resultTitle").textContent=animal.name;
+    $("animalButton").textContent=animal.emoji;
+    $("resultDesc").textContent=animal.desc;
+    $("traits").innerHTML="";
+    animal.traits.forEach(t=>{const el=document.createElement("span");el.className="trait";el.textContent="# "+t;$("traits").appendChild(el);});
+    $("speech").textContent="나를 톡 눌러봐!";
+    $("animalButton").dataset.type=winner;
+    show("result");
+  }
+  function playTone(){
+    if(!soundOn)return;
+    try{
+      const AudioContext=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContext)return;
+      audioCtx=audioCtx||new AudioContext();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      const now=audioCtx.currentTime;
+      const notes=[660,880,990];
+      const freq=notes[touchCount%notes.length];
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.type="sine";osc.frequency.setValueAtTime(freq,now);
+      osc.frequency.exponentialRampToValueAtTime(freq*1.25,now+.12);
+      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+.22);
+      osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.23);
+    }catch(e){/* 오디오를 지원하지 않는 환경에서는 시각 효과만 표시 */}
+  }
+  function petAnimal(){
+    const btn=$("animalButton"),type=btn.dataset.type,animal=animals[type];
+    touchCount++;
+    btn.classList.remove("pat");void btn.offsetWidth;btn.classList.add("pat");
+    const faceSets={rabbit:["🐰","🐇","🐰"],dog:["🐶","🐕","🐶"],cat:["🐱","😸","😽"],turtle:["🐢","🐢","🐢"],bear:["🐻","🐻‍❄️","🐻"],tiger:["🐯","😼","🐯"],pigeon:["🕊️","🐦","🕊️"]};
+    const faces=faceSets[type];btn.textContent=faces[(touchCount-1)%faces.length];
+    $("speech").textContent=animal.say[(touchCount-1)%animal.say.length];
+    playTone();
+  }
+  $("startBtn").addEventListener("click",start);
+  $("restartBtn").addEventListener("click",()=>{show("intro");});
+  $("animalButton").addEventListener("click",petAnimal);
+  $("soundBtn").addEventListener("click",()=>{
+    soundOn=!soundOn;
+    $("soundBtn").textContent=soundOn?"효과음 켜짐 ♪":"효과음 꺼짐 ♫";
+    if(soundOn)playTone();
+  });
+})();
+</script>
+</body>
+</html>
